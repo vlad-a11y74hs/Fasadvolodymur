@@ -286,18 +286,18 @@
     </div>
   </section>
 
-  <!-- ==================== 3 & 4. ІНТЕРАКТИВНИЙ СЛАЙДЕР ДО/ПІСЛЯ (4 РАКУРСИ) + ОПИС РОБІТ ==================== -->
+  <!-- ==================== 3 & 4. ІНТЕРАКТИВНИЙ СЛАЙДЕР ДО/ПІСЛЯ (5 РАКУРСІВ) + ОПИС РОБІТ ==================== -->
   <main id="cases" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
     
-    <!-- Головна Bento-сітка перегляду: Слайдер з вибором 4 ракурсів знизу (8 колонок) + Опис об'єкта (4 колонки) -->
+    <!-- Головна Bento-сітка перегляду: Слайдер з вибором 5 ракурсів знизу (8 колонок) + Опис об'єкта (4 колонки) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
       
-      <!-- ЛІВИЙ БЛОК: Кінематографічний Before / After Slider + Перемикач 4 ракурсів під фото -->
+      <!-- ЛІВИЙ БЛОК: Кінематографічний Before / After Slider + Перемикач 5 ракурсів під фото -->
       <div class="lg:col-span-8 bento-card rounded-3xl overflow-hidden flex flex-col justify-between">
         <div id="ba-viewport" tabindex="0" aria-label="Інтерактивне порівняння фото До та Після" class="ba-viewport aspect-[4/3] sm:aspect-[16/10] w-full focus:outline-none">
           
           <!-- Зображення ПІСЛЯ (нижній шар) -->
-          <img id="photo-after" src="" alt="Фасад після оздоблення" class="ba-layer-after" />
+          <img id="photo-after" src="11.jpg" alt="Фасад після оздоблення" class="ba-layer-after" />
 
           <!-- Скляна плашка ПІСЛЯ -->
           <div class="absolute top-4 right-4 z-10 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-950/65 backdrop-blur-md border border-white/15">
@@ -307,7 +307,7 @@
 
           <!-- Обгортка зображення ДО (верхній шар, змінюється по ширині) -->
           <div id="ba-before-layer" class="ba-layer-before">
-            <img id="photo-before" src="" alt="Фасад до початку робіт" />
+            <img id="photo-before" src="1.jpg" alt="Фасад до початку робіт" />
           </div>
 
           <!-- Скляна плашка ДО -->
@@ -348,14 +348,14 @@
           </div>
         </div>
 
-        <!-- ПАНЕЛЬ ВИБОРУ 4 РАКУРСІВ ПІД САМИМ ФОТО -->
+        <!-- ПАНЕЛЬ ВИБОРУ 5 РАКУРСІВ ПІД САМИМ ФОТО -->
         <div class="p-3.5 sm:p-4 bg-obsidian-950/70 border-t border-white/[0.07]">
           <div class="flex items-center justify-between mb-2.5 px-1">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Оберіть ракурс об'єкта (4 фото)</span>
-            <span id="angle-counter" class="font-mono text-[11px] text-copper-400 font-semibold">01 / 04</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Оберіть ракурс об'єкта (5 фото)</span>
+            <span id="angle-counter" class="font-mono text-[11px] text-copper-400 font-semibold">01 / 05</span>
           </div>
-          <div id="angle-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <!-- Кнопки 4 ракурсів генеруються через JS -->
+          <div id="angle-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <!-- Кнопки 5 ракурсів генеруються через JS -->
           </div>
         </div>
       </div>
@@ -681,24 +681,36 @@
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     /**
-     * ГЕНЕРАТОР ДЕМО-ЗОБРАЖЕНЬ (ДО / ПІСЛЯ) ДЛЯ 4 РАКУРСІВ
-     *
-     * ЯК ЗАМІНИТИ НА ВАШІ РЕАЛЬНІ 4 ФОТО "ДО" І "ПІСЛЯ" НА GITHUB:
-     * 1. Завантажте ваші фото у папку з index.html (наприклад:
-     *    foto1-do.jpg, foto1-pislya.jpg, foto2-do.jpg, foto2-pislya.jpg і т.д.)
-     * 2. У масиві `angles` нижче просто замініть виклик `renderModernHouse(...)`
-     *    на назву вашого файлу, наприклад:
-     *    beforeImg: 'foto1-do.jpg',
-     *    afterImg: 'foto1-pislya.jpg',
+     * РЕЗЕРВНА ЗАГЛУШКА, якщо фото ще конвертується з HEIC у JPG
      */
-    function renderModernHouse(state, palette) {
-// ... existing code ... -->
-      return canvas.toDataURL('image/jpeg', 0.92);
+    function createFallbackImage(label) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 800;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#14151B';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+      ctx.fillStyle = '#E06D3B';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NovikFasad', canvas.width / 2, canvas.height / 2 - 20);
+      ctx.fillStyle = '#A1A1AA';
+      ctx.font = '20px monospace';
+      ctx.fillText(`Завантажте файл ${label} у форматі .jpg`, canvas.width / 2, canvas.height / 2 + 22);
+      return canvas.toDataURL('image/jpeg', 0.85);
     }
 
     /**
-     * БАЗА ДАНИХ 4 РАКУРСІВ ОБ'ЄКТА (ДО / ПІСЛЯ)
-     * Замініть `beforeImg` та `afterImg` на свої фотографії.
+     * БАЗА ДАНИХ 5 РАКУРСІВ ОБ'ЄКТА (ДО / ПІСЛЯ)
+     * Логіка файлів у репозиторії GitHub:
+     * 1.jpg (До) -> 11.jpg (Після)
+     * 2.jpg (До) -> 22.jpg (Після)
+     * 3.jpg (До) -> 33.jpg (Після)
+     * 4.jpg (До) -> 44.jpg (Після)
+     * 5.jpg (До) -> 55.jpg (Після)
      */
     const angles = [
       {
@@ -708,13 +720,8 @@
         title: "Зроблено фасад, баранець та цоколь",
         subtitle: "Комплексне утеплення стін, виведення ідеальної площини та декоративне оздоблення під ключ.",
         tags: ["Ceresit CT 85", "Утеплення фасаду", "Баранець 1.5 мм", "Цоколь"],
-        beforeImg: renderModernHouse('before', { rawWall: '#7c2d12' }),
-        afterImg: renderModernHouse('after', {
-          finishWall: '#e7e5e4',
-          accentZone: '#292524',
-          trimColor: '#fafaf9',
-          plinthColor: '#1c1917'
-        }),
+        beforeImg: '1.jpg',
+        afterImg: '11.jpg',
         tasks: [
           "Утеплення фасаду пінопластом із перев'язкою швів та дюбелінням",
           "Армування лугостійкою сіткою 160 г/м² та перетяжка клейовим складом",
@@ -730,13 +737,8 @@
         title: "Армування стін та геометрія кутів",
         subtitle: "Рівна площина бічної стіни без стиків на фактурі, встановлені перфоровані кутники та відливи.",
         tags: ["Ceresit / Baumit", "Сітка 160 г/м²", "Баранець", "Відливи"],
-        beforeImg: renderModernHouse('before', { rawWall: '#52525b' }),
-        afterImg: renderModernHouse('after', {
-          finishWall: '#e7e5e4',
-          accentZone: '#18181b',
-          trimColor: '#f4f4f5',
-          plinthColor: '#27272a'
-        }),
+        beforeImg: '2.jpg',
+        afterImg: '22.jpg',
         tasks: [
           "Вирівнювання геометрії стін при поклейці утеплювача під гребінку",
           "Посилення кутів будівлі та віконних укосів перфорованим профілем",
@@ -748,17 +750,12 @@
       {
         code: "ОБ'ЄКТ 01 • РАКУРС 03",
         tabLabel: "Ракурс 03",
-        tabSub: "Цоколь та вхід",
+        tabSub: "Вхідна група та цоколь",
         title: "Оздоблення цоколя та вхідної групи",
         subtitle: "Захист цокольної частини від вологи та промерзання з монтажем металевого відливу по периметру.",
         tags: ["ЕППС цоколь", "Мозаїчна крихта", "Відлив цоколя", "Декор"],
-        beforeImg: renderModernHouse('before', { rawWall: '#713f12' }),
-        afterImg: renderModernHouse('after', {
-          finishWall: '#f5f5f4',
-          accentZone: '#292524',
-          trimColor: '#ffffff',
-          plinthColor: '#18181b'
-        }),
+        beforeImg: '3.jpg',
+        afterImg: '33.jpg',
         tasks: [
           "Утеплення цоколя екструдованим пінополістиролом (ЕППС)",
           "Армування цокольної частини фасадною сіткою",
@@ -770,17 +767,29 @@
       {
         code: "ОБ'ЄКТ 01 • РАКУРС 04",
         tabLabel: "Ракурс 04",
+        tabSub: "Кутовий ракурс",
+        title: "Деталізація кутів, укосів та примикань",
+        subtitle: "Точна геометрія зовнішніх кутів та віконних прорізів із захистом від утворення містків холоду.",
+        tags: ["Перфокутник", "Профіль примикання", "Баранець", "Укоси"],
+        beforeImg: '4.jpg',
+        afterImg: '44.jpg',
+        tasks: [
+          "Г-подібна підрізка плит утеплювача навколо віконних та дверних отворів",
+          "Встановлення віконного профілю примикання з армуючою сіткою",
+          "Діагональне армування кутів прорізів для запобігання тріщинам",
+          "Рівномірне затирання декоративної штукатурки по всій висоті стіни",
+          "Монтаж металевих відливів у колір покрівлі та цоколя"
+        ]
+      },
+      {
+        code: "ОБ'ЄКТ 01 • РАКУРС 05",
+        tabLabel: "Ракурс 05",
         tabSub: "Загальний вигляд",
-        title: "Завершений вигляд будинку під ключ",
+        title: "Завершений вигляд об'єкта під ключ",
         subtitle: "Повністю готовий теплий фасад із підшивкою даху, водостічною системою та чистими примиканнями.",
         tags: ["Під ключ", "Баранець", "Цоколь", "Підшивка софітом"],
-        beforeImg: renderModernHouse('before', { rawWall: '#64748b' }),
-        afterImg: renderModernHouse('after', {
-          finishWall: '#e7e5e4',
-          accentZone: '#292524',
-          trimColor: '#fafaf9',
-          plinthColor: '#1c1917'
-        }),
+        beforeImg: '5.jpg',
+        afterImg: '55.jpg',
         tasks: [
           "Повний цикл утеплення та декоративного оздоблення стін",
           "Поєднання світлої бази та темних графітових акцентів",
@@ -806,6 +815,23 @@
       const width = viewport.offsetWidth;
       photoBefore.style.width = `${width}px`;
     }
+
+    // Резервний обробник, якщо файл ще не завантажено у форматі .jpg
+    photoBefore.onerror = function() {
+      const expected = angles[activeIndex]?.beforeImg || '1.jpg';
+      if (!this.dataset.fallback) {
+        this.dataset.fallback = '1';
+        this.src = createFallbackImage(expected);
+      }
+    };
+
+    photoAfter.onerror = function() {
+      const expected = angles[activeIndex]?.afterImg || '11.jpg';
+      if (!this.dataset.fallback) {
+        this.dataset.fallback = '1';
+        this.src = createFallbackImage(expected);
+      }
+    };
 
     // Миттєве встановлення позиції шторки (0..100%)
     function setSliderPercent(pct) {
@@ -881,13 +907,13 @@
         setSliderPercent(currentPercent + 5);
       }
     });
-
-    window.addEventListener('resize', syncLayerDimensions);
-
-    // Вибір ракурсу (1 з 4) та оновлення опису робіт
+    // Вибір ракурсу (1 з 5) та оновлення опису робіт
     function loadAngle(index, runDemo = false) {
       activeIndex = index;
       const item = angles[index];
+
+      delete photoBefore.dataset.fallback;
+      delete photoAfter.dataset.fallback;
 
       photoBefore.src = item.beforeImg;
       photoAfter.src = item.afterImg;
@@ -930,7 +956,7 @@
         </li>
       `).join('');
 
-      // Оновлення активного стану кнопок 4 ракурсів під фото
+      // Оновлення активного стану кнопок 5 ракурсів під фото
       document.querySelectorAll('.angle-tab-btn').forEach((btn, idx) => {
         const isActive = idx === index;
         btn.className = isActive
@@ -944,7 +970,7 @@
       });
     }
 
-    // Ініціалізація кнопок 4 ракурсів під фото
+    // Ініціалізація кнопок 5 ракурсів під фото
     function initApp() {
       const tabsWrap = document.getElementById('angle-tabs');
       angles.forEach((angle, idx) => {
