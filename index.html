@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovikFasad — Утеплення та оздоблення фасадів</title>
+  <meta name="description" content="NovikFasad — 20+ років досвіду в утепленні та декоративному оздобленні фасадів. Баранець, короїд, оздоблення цоколя сертифікованими матеріалами Ceresit та Baumit." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Сучасна преміальна типографіка: Plus Jakarta Sans + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090B',
+              900: '#0F1014',
+              850: '#14151B',
+              800: '#1C1D24',
+              700: '#272932',
+            },
+            copper: {
+              400: '#F08A5D',
+              500: '#E06D3B',
+              600: '#C85524',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #09090B;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Тонка архітектурна сітка на фоні */
+    .bg-arch-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism картки */
+    .bento-card {
+      background: linear-gradient(180deg, rgba(24, 25, 32, 0.85) 0%, rgba(15, 16, 20, 0.95) 100%);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* Інтерактивний слайдер ДО / ПІСЛЯ */
+    .ba-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      background-color: #14151B;
+    }
+
+    .ba-layer-after {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .ba-layer-before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 50%;
+      overflow: hidden;
+      z-index: 10;
+      will-change: width;
+    }
+
+    .ba-layer-before img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Тонка вертикальна лінія розділення */
+    .ba-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1.5px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+      z-index: 20;
+      transform: translateX(-50%);
+      pointer-events: none;
+      will-change: left;
+    }
+
+    /* Тактильна кругла ручка (Handle) */
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: rgba(15, 16, 20, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ba-viewport:hover .ba-knob,
+    .ba-viewport.is-dragging .ba-knob {
+      transform: translate(-50%, -50%) scale(1.08);
+      border-color: #E06D3B;
+      background: rgba(224, 109, 59, 0.92);
+    }
+
+    /* Плавне авто-демо при першому завантаженні */
+    .ba-smooth-transition {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1), left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Кастомний скролбар для табів на мобільному */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Плавна поява контенту */
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: revealUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-arch-grid selection:bg-copper-500 selection:text-white">
+
+  <!-- ==================== 1. МІНІМАЛІСТИЧНИЙ STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-obsidian-950/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+      
+      <!-- Монограма та назва NovikFasad -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center font-display font-extrabold text-sm tracking-tighter text-white group-hover:border-copper-500/60 group-hover:bg-copper-500/10 transition">
+          NF<span class="text-copper-500">.</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white leading-none">
+            Novik<span class="text-copper-400">Fasad</span>
+          </span>
+          <span class="text-[11px] text-zinc-400 mt-1 hidden sm:inline">Утеплення та оздоблення фасадів</span>
+        </div>
+      </a>
+
+      <!-- Бейдж досвіду (Центр) -->
+      <div class="hidden lg:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-xs text-zinc-300">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="font-medium">20+ років досвіду</span>
+        <span class="text-zinc-600">•</span>
+        <span class="text-zinc-400">Ceresit / Baumit</span>
+      </div>
+
+      <!-- Дії праворуч -->
+      <div class="flex items-center gap-2.5">
+        <a href="#cases" class="hidden md:inline-flex text-xs font-medium text-zinc-400 hover:text-white px-3 py-2 transition">
+          До / Після
+        </a>
+        <a href="#standards" class="hidden md:inline-flex text-xs font-medium text-zinc-400 hover:text-white px-3 py-2 transition">
+          Технологія
+        </a>
+        <button type="button" onclick="openModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-copper-500 hover:bg-copper-400 text-white font-display font-semibold text-xs sm:text-sm transition active:scale-[0.98] shadow-lg shadow-copper-500/20">
+          <span>Розрахувати вартість</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. СТРИМАНИЙ HERO-БЛОК ==================== -->
+  <section class="relative pt-10 pb-8 sm:pt-14 sm:pb-12">
+    <!-- Тонке атмосферне підсвічування зверху -->
+    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[260px] bg-copper-500/10 blur-[130px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+        
+        <!-- Ліва колонка: Заголовок -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-zinc-300 mb-5">
+            <span class="text-copper-400">01</span>
+            <span>УТЕПЛЕННЯ</span>
+            <span class="text-zinc-600">/</span>
+            <span>БАРАНЕЦЬ</span>
+            <span class="text-zinc-600">/</span>
+            <span>ЦОКОЛЬ</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[50px] text-white leading-[1.08] tracking-tight">
+            Сучасні фасади приватних будинків <span class="text-zinc-400">під ключ.</span>
+          </h1>
+          
+          <p class="mt-4 sm:mt-5 text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed font-normal">
+            Працюємо без посередників за системними картами Ceresit та Baumit. Точна геометрія кутів, довговічне армування та бездоганна фактура.
+          </p>
+        </div>
+
+        <!-- Права колонка: 3 картки переваг (Досвід + Матеріали + Під ключ) -->
+        <div class="lg:col-span-5 grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="bento-card rounded-2xl p-3.5 sm:p-4">
+            <div class="font-display font-extrabold text-lg sm:text-2xl text-white">20<span class="text-copper-500">+</span> <span class="text-xs sm:text-sm font-semibold text-zinc-300">років</span></div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 mt-1.5 leading-snug">практичного досвіду у фасадних роботах</div>
+          </div>
+          <div class="bento-card rounded-2xl p-3.5 sm:p-4">
+            <div class="font-display font-extrabold text-sm sm:text-base text-white leading-tight pt-0.5">Ceresit <span class="text-copper-500">/</span> Baumit</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 mt-2 leading-snug">перевірені сертифіковані матеріали</div>
+          </div>
+          <div class="bento-card rounded-2xl p-3.5 sm:p-4">
+            <div class="font-display font-extrabold text-base sm:text-xl text-white">Під ключ</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 mt-1.5 leading-snug">від утеплення до фінішного декору</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 & 4. ІНТЕРАКТИВНИЙ СЛАЙДЕР ДО/ПІСЛЯ (4 РАКУРСИ) + ОПИС РОБІТ ==================== -->
+  <main id="cases" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    
+    <!-- Головна Bento-сітка перегляду: Слайдер з вибором 4 ракурсів знизу (8 колонок) + Опис об'єкта (4 колонки) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      
+      <!-- ЛІВИЙ БЛОК: Кінематографічний Before / After Slider + Перемикач 4 ракурсів під фото -->
+      <div class="lg:col-span-8 bento-card rounded-3xl overflow-hidden flex flex-col justify-between">
+        <div id="ba-viewport" tabindex="0" aria-label="Інтерактивне порівняння фото До та Після" class="ba-viewport aspect-[4/3] sm:aspect-[16/10] w-full focus:outline-none">
+          
+          <!-- Зображення ПІСЛЯ (нижній шар) -->
+          <img id="photo-after" src="" alt="Фасад після оздоблення" class="ba-layer-after" />
+
+          <!-- Скляна плашка ПІСЛЯ -->
+          <div class="absolute top-4 right-4 z-10 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-950/65 backdrop-blur-md border border-white/15">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span class="font-mono text-[11px] font-semibold tracking-wider text-white uppercase">Після</span>
+          </div>
+
+          <!-- Обгортка зображення ДО (верхній шар, змінюється по ширині) -->
+          <div id="ba-before-layer" class="ba-layer-before">
+            <img id="photo-before" src="" alt="Фасад до початку робіт" />
+          </div>
+
+          <!-- Скляна плашка ДО -->
+          <div class="absolute top-4 left-4 z-20 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-950/65 backdrop-blur-md border border-white/15">
+            <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+            <span class="font-mono text-[11px] font-semibold tracking-wider text-zinc-200 uppercase">До</span>
+          </div>
+
+          <!-- Лінія розділення та тактильна кругла ручка -->
+          <div id="ba-line" class="ba-line">
+            <div class="ba-knob" title="Потягніть вліво або вправо">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L5.25 12l3-3m7.5 6l3-3-3-3" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Нижня плаваюча панель швидкого позиціонування шторки -->
+          <div class="absolute bottom-3.5 inset-x-3.5 z-20 flex items-center justify-between pointer-events-none">
+            <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-950/70 backdrop-blur-md border border-white/10 text-[11px] text-zinc-300">
+              <svg class="w-3.5 h-3.5 text-copper-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+              </svg>
+              Потягніть шторку вліво або вправо
+            </span>
+
+            <div class="pointer-events-auto ml-auto flex items-center gap-1 p-1 rounded-xl bg-obsidian-950/75 backdrop-blur-md border border-white/10">
+              <button type="button" onclick="animateSliderTo(12)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
+                Після
+              </button>
+              <button type="button" onclick="animateSliderTo(50)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
+                50/50
+              </button>
+              <button type="button" onclick="animateSliderTo(88)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
+                До
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ПАНЕЛЬ ВИБОРУ 4 РАКУРСІВ ПІД САМИМ ФОТО -->
+        <div class="p-3.5 sm:p-4 bg-obsidian-950/70 border-t border-white/[0.07]">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Оберіть ракурс об'єкта (4 фото)</span>
+            <span id="angle-counter" class="font-mono text-[11px] text-copper-400 font-semibold">01 / 04</span>
+          </div>
+          <div id="angle-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <!-- Кнопки 4 ракурсів генеруються через JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ПРАВИЙ БЛОК: Bento-картка специфікації виконаних робіт -->
+      <div id="spec-card" class="lg:col-span-4 bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <!-- Верхній рядок: Код об'єкта та ракурс -->
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.07]">
+            <span id="spec-code" class="font-mono text-xs font-semibold text-copper-400 tracking-wider uppercase">
+              ОБ'ЄКТ 01 • РАКУРС 01
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300">
+              До / Після
+            </span>
+          </div>
+
+          <!-- Назва об'єкта -->
+          <h2 id="spec-title" class="mt-4 font-display font-bold text-xl sm:text-2xl text-white leading-snug">
+            Зроблено фасад, баранець та цоколь
+          </h2>
+          
+          <p id="spec-subtitle" class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Повний комплекс фасадних робіт по приватному будинку із захистом цокольної частини.
+          </p>
+
+          <!-- Чіпси / Теги матеріалів -->
+          <div class="mt-4">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Матеріали та система</span>
+            <div id="spec-tags" class="flex flex-wrap gap-1.5">
+              <!-- Теги рендеряться через JS -->
+            </div>
+          </div>
+
+          <!-- Структурований список виконаних робіт -->
+          <div class="mt-5">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-2.5">Виконані роботи на об'єкті</span>
+            <ul id="spec-tasks" class="space-y-2.5">
+              <!-- Список робіт рендериться через JS -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Нижня панель навігації по ракурсах -->
+        <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="btn-prev" type="button" aria-label="Попередній ракурс" class="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+            </button>
+            <button id="btn-next" type="button" aria-label="Наступний ракурс" class="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" onclick="openModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-white text-obsidian-950 hover:bg-zinc-200 font-display font-bold text-xs sm:text-sm transition active:scale-[0.98]">
+            Прорахувати фасад
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== 5. BENTO-СЕКЦІЯ: ЕТАПИ ТА СТАНДАРТИ РОБОТИ ==================== -->
+  <section id="standards" class="border-t border-white/[0.07] bg-obsidian-900/50 py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-copper-400">Технологічний регламент</span>
+          <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white">
+            Стандарти, яких ми дотримуємось
+          </h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md">
+          90% довговічності фасаду залежить від прихованих етапів: клеєння під гребінку, перев'язки плит та правильного армування кутів.
+        </p>
+      </div>
+
+      <!-- Bento Grid (4 картки) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        
+        <!-- Картка 1 -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-copper-500/10 border border-copper-500/25 flex items-center justify-center text-copper-400">
+                <!-- Тонка векторна іконка (Шари утеплення) -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">01 / УТЕПЛЕННЯ</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Монтаж без містків холоду</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Клеїмо пінопласт (100–150 мм) або базальтову вату контурно-маяковим методом з Г-подібними вирізами на вікнах та дюбелінням.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.06] font-mono text-[11px] text-zinc-400">
+            Щільність ПСБ-С-25 / Мінвата 135 кг/м³
+          </div>
+        </div>
+
+        <!-- Картка 2 -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-copper-500/10 border border-copper-500/25 flex items-center justify-center text-copper-400">
+                <!-- Тонка векторна іконка (Армування / Сітка) -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">02 / АРМУВАННЯ</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Захист від мікротріщин</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Втоплюємо лугостійку склосітку (160 г/м²) у клейовий шар із нахлестом 10 см, встановлюємо діагональні косинки та профіль примикання.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.06] font-mono text-[11px] text-zinc-400">
+            Перфоровані кутники + крапельники
+          </div>
+        </div>
+
+        <!-- Картка 3 -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-copper-500/10 border border-copper-500/25 flex items-center justify-center text-copper-400">
+                <!-- Тонка векторна іконка (Фактура Баранець/Короїд) -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">03 / ФАКТУРА</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Баранець та Короїд</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Наносимо силіконові та силікат-силіконові штукатурки (зерно 1.5–2.0 мм) без стиків на площині з попередньою кварцовою ґрунтовкою.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.06] font-mono text-[11px] text-zinc-400">
+            Паропроникні та самоочисні суміші
+          </div>
+        </div>
+
+        <!-- Картка 4 -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-copper-500/10 border border-copper-500/25 flex items-center justify-center text-copper-400">
+                <!-- Тонка векторна іконка (Цоколь та архітектура) -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">04 / ЦОКОЛЬ</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Цоколь, декор та відливи</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Утеплення цоколя екструдованим пінополістиролом (ЕППС), мозаїчна мармурова крихта, монтаж відливів та підшивка звисів даху.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/[0.06] font-mono text-[11px] text-zinc-400">
+            Гідроізоляція та захист від вологи
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. СУЧАСНИЙ ФУТЕР / БЛОК ПРЯМОГО ЗВ'ЯЗКУ ==================== -->
+  <footer id="contacts" class="border-t border-white/[0.08] bg-obsidian-950 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bento-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <!-- Декоративний акцентний блік -->
+        <div class="pointer-events-none absolute -right-24 -bottom-24 w-96 h-96 bg-copper-500/15 blur-[120px] rounded-full"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative">
+          
+          <!-- Ліва колонка: Заголовок і телефон з копіюванням -->
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs uppercase tracking-widest text-copper-400">NovikFasad • Прямий контакт</span>
+            <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+              Обговоримо ваш фасад та складемо кошторис
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-zinc-400 max-w-xl">
+              Виїжджаємо на замір, допомагаємо підібрати систему утеплення та фактуру під бюджет. Працюємо своїми риштуваннями.
+            </p>
+
+            <!-- Блок номера телефону з миттєвим копіюванням в 1 клік -->
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a href="tel:+380673320708" class="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white text-obsidian-950 hover:bg-zinc-200 font-display font-bold text-base sm:text-lg transition">
+                <svg class="w-5 h-5 text-copper-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+                <span id="phone-display">+38 (067) 332-07-08</span>
+              </a>
+
+              <button type="button" onclick="copyPhoneNumber()" id="copy-phone-btn" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-zinc-200 text-xs sm:text-sm font-medium transition active:scale-95">
+                <svg id="copy-icon" class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                </svg>
+                <span id="copy-label">Скопіювати номер</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Права колонка: Месенджери (Telegram та Viber на 0673320708) та швидкий прорахунок -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <button type="button" onclick="openModal()" class="w-full py-4 px-6 rounded-2xl bg-copper-500 hover:bg-copper-400 text-white font-display font-bold text-sm sm:text-base flex items-center justify-between transition shadow-lg shadow-copper-500/20">
+              <span>Онлайн-прорахунок вартості робіт</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <!-- Telegram за номером +380673320708 -->
+              <a href="https://t.me/+380673320708" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2.5 transition">
+                <svg class="w-4 h-4 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span>Написати в Telegram</span>
+              </a>
+
+              <!-- Viber за номером +380673320708 -->
+              <a href="viber://chat?number=%2B380673320708" class="py-3.5 px-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2.5 transition">
+                <svg class="w-4 h-4 text-purple-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.4 0C5.5 0 .7 4.4.7 10.1c0 3.1 1.4 5.9 3.7 7.8v3.9l3.6-2c1.1.3 2.2.5 3.4.5 5.9 0 10.7-4.4 10.7-10.1S17.3 0 11.4 0zm5.3 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.3-.4.5-.2.2-.4.4-.5.6-.2.2-.4.4-.2.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.2.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.9.9 2.2 1.1.3.2.5.2.6.4.1.2.1.8-.1 1.4z"/>
+                </svg>
+                <span>Написати у Viber</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Нижній копірайт -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-2">
+        <span>© 2026 NovikFasad — Утеплення та оздоблення фасадів.</span>
+        <span class="font-mono">+38 (067) 332-07-08</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНЕ ВІКНО ШВИДКОГО ПРОРАХУНКУ (БЕЗ БЕКЕНДУ) ==================== -->
+  <div id="calc-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bento-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative animate-reveal">
+      <button type="button" onclick="closeModal()" aria-label="Закрити вікно" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="font-mono text-xs uppercase tracking-widest text-copper-400">Калькулятор заявки</span>
+      <h3 class="mt-1.5 font-display font-bold text-2xl text-white">Швидкий прорахунок фасаду</h3>
+      <p class="mt-1.5 text-xs sm:text-sm text-zinc-400">
+        Оберіть параметри будинку — ми сформуємо готове повідомлення для відправки у Telegram або копіювання.
+      </p>
+
+      <form id="calc-form" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Орієнтовна площа стін (м²)</label>
+          <input type="number" id="calc-area" value="160" min="20" max="2000" required class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm focus:outline-none focus:border-copper-500 transition" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5">Утеплювач</label>
+            <select id="calc-insulation" class="w-full px-3.5 py-3 rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm focus:outline-none focus:border-copper-500 transition">
+              <option value="Пінопласт 100 мм">Пінопласт 100 мм</option>
+              <option value="Пінопласт 150 мм">Пінопласт 150 мм</option>
+              <option value="Мінеральна вата 100 мм">Мінеральна вата 100 мм</option>
+              <option value="Без утеплення (тільки оздоблення)">Без утеплення</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5">Фінішне покриття</label>
+            <select id="calc-finish" class="w-full px-3.5 py-3 rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm focus:outline-none focus:border-copper-500 transition">
+              <option value="Штукатурка «Баранець»">Баранець (силікон)</option>
+              <option value="Штукатурка «Короїд»">Короїд</option>
+              <option value="Фасад + оздоблення цоколя">Фасад + Цоколь</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Додаткові роботи / Коментар</label>
+          <input type="text" id="calc-notes" placeholder="Наприклад: підшивка софітом, відливи, район..." class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-copper-500 transition" />
+        </div>
+
+        <!-- Попередній підсумок -->
+        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between">
+          <span class="text-xs text-zinc-400">Орієнтовний термін робіт:</span>
+          <span id="calc-estimate-days" class="font-mono text-xs font-semibold text-white">~ 12–15 робочих днів</span>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+          <button type="button" onclick="sendCalcToTelegram()" class="flex-1 py-3.5 px-4 rounded-xl bg-copper-500 hover:bg-copper-400 text-white font-display font-bold text-xs sm:text-sm transition">
+            Надіслати в Telegram
+          </button>
+          <button type="button" onclick="sendCalcToViber()" class="py-3.5 px-4 rounded-xl bg-purple-600/80 hover:bg-purple-500 text-white font-display font-bold text-xs sm:text-sm transition">
+            У Viber
+          </button>
+          <button type="button" onclick="copyCalcSummary()" id="copy-calc-btn" class="py-3.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-zinc-200 text-xs sm:text-sm font-medium transition">
+            Скопіювати
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * ГЕНЕРАТОР ДЕМО-ЗОБРАЖЕНЬ (ДО / ПІСЛЯ) ДЛЯ 4 РАКУРСІВ
+     *
+     * ЯК ЗАМІНИТИ НА ВАШІ РЕАЛЬНІ 4 ФОТО "ДО" І "ПІСЛЯ" НА GITHUB:
+     * 1. Завантажте ваші фото у папку з index.html (наприклад:
+     *    foto1-do.jpg, foto1-pislya.jpg, foto2-do.jpg, foto2-pislya.jpg і т.д.)
+     * 2. У масиві `angles` нижче просто замініть виклик `renderModernHouse(...)`
+     *    на назву вашого файлу, наприклад:
+     *    beforeImg: 'foto1-do.jpg',
+     *    afterImg: 'foto1-pislya.jpg',
+     */
+    function renderModernHouse(state, palette) {
+// ... existing code ... -->
+      return canvas.toDataURL('image/jpeg', 0.92);
+    }
+
+    /**
+     * БАЗА ДАНИХ 4 РАКУРСІВ ОБ'ЄКТА (ДО / ПІСЛЯ)
+     * Замініть `beforeImg` та `afterImg` на свої фотографії.
+     */
+    const angles = [
+      {
+        code: "ОБ'ЄКТ 01 • РАКУРС 01",
+        tabLabel: "Ракурс 01",
+        tabSub: "Головний фасад",
+        title: "Зроблено фасад, баранець та цоколь",
+        subtitle: "Комплексне утеплення стін, виведення ідеальної площини та декоративне оздоблення під ключ.",
+        tags: ["Ceresit CT 85", "Утеплення фасаду", "Баранець 1.5 мм", "Цоколь"],
+        beforeImg: renderModernHouse('before', { rawWall: '#7c2d12' }),
+        afterImg: renderModernHouse('after', {
+          finishWall: '#e7e5e4',
+          accentZone: '#292524',
+          trimColor: '#fafaf9',
+          plinthColor: '#1c1917'
+        }),
+        tasks: [
+          "Утеплення фасаду пінопластом із перев'язкою швів та дюбелінням",
+          "Армування лугостійкою сіткою 160 г/м² та перетяжка клейовим складом",
+          "Декоративна штукатурка «Баранець» із контрастним виділенням зони",
+          "Утеплення цоколя ЕППС та оздоблення мозаїчною штукатуркою",
+          "Монтаж віконних відливів та підшивка звисів даху софітом"
+        ]
+      },
+      {
+        code: "ОБ'ЄКТ 01 • РАКУРС 02",
+        tabLabel: "Ракурс 02",
+        tabSub: "Бічна сторона",
+        title: "Армування стін та геометрія кутів",
+        subtitle: "Рівна площина бічної стіни без стиків на фактурі, встановлені перфоровані кутники та відливи.",
+        tags: ["Ceresit / Baumit", "Сітка 160 г/м²", "Баранець", "Відливи"],
+        beforeImg: renderModernHouse('before', { rawWall: '#52525b' }),
+        afterImg: renderModernHouse('after', {
+          finishWall: '#e7e5e4',
+          accentZone: '#18181b',
+          trimColor: '#f4f4f5',
+          plinthColor: '#27272a'
+        }),
+        tasks: [
+          "Вирівнювання геометрії стін при поклейці утеплювача під гребінку",
+          "Посилення кутів будівлі та віконних укосів перфорованим профілем",
+          "Кварцова ґрунтовка та нанесення фактури «Баранець» 1.5 мм",
+          "Герметизація примикань біля віконних рам та даху",
+          "Захист нижньої кромки фасаду профілем-крапельником"
+        ]
+      },
+      {
+        code: "ОБ'ЄКТ 01 • РАКУРС 03",
+        tabLabel: "Ракурс 03",
+        tabSub: "Цоколь та вхід",
+        title: "Оздоблення цоколя та вхідної групи",
+        subtitle: "Захист цокольної частини від вологи та промерзання з монтажем металевого відливу по периметру.",
+        tags: ["ЕППС цоколь", "Мозаїчна крихта", "Відлив цоколя", "Декор"],
+        beforeImg: renderModernHouse('before', { rawWall: '#713f12' }),
+        afterImg: renderModernHouse('after', {
+          finishWall: '#f5f5f4',
+          accentZone: '#292524',
+          trimColor: '#ffffff',
+          plinthColor: '#18181b'
+        }),
+        tasks: [
+          "Утеплення цоколя екструдованим пінополістиролом (ЕППС)",
+          "Армування цокольної частини фасадною сіткою",
+          "Нанесення зносостійкої мозаїчної штукатурки на цоколь",
+          "Встановлення металевого відливу між фасадом та цоколем",
+          "Оздоблення укосів та вхідної зони в єдиному стилі"
+        ]
+      },
+      {
+        code: "ОБ'ЄКТ 01 • РАКУРС 04",
+        tabLabel: "Ракурс 04",
+        tabSub: "Загальний вигляд",
+        title: "Завершений вигляд будинку під ключ",
+        subtitle: "Повністю готовий теплий фасад із підшивкою даху, водостічною системою та чистими примиканнями.",
+        tags: ["Під ключ", "Баранець", "Цоколь", "Підшивка софітом"],
+        beforeImg: renderModernHouse('before', { rawWall: '#64748b' }),
+        afterImg: renderModernHouse('after', {
+          finishWall: '#e7e5e4',
+          accentZone: '#292524',
+          trimColor: '#fafaf9',
+          plinthColor: '#1c1917'
+        }),
+        tasks: [
+          "Повний цикл утеплення та декоративного оздоблення стін",
+          "Поєднання світлої бази та темних графітових акцентів",
+          "Утеплений та захищений мозаїкою цоколь по всьому периметру",
+          "Монтаж водостічних труб та підшивка звисів даху",
+          "Прибирання риштувань та здавання чистого об'єкта замовнику"
+        ]
+      }
+    ];
+
+    let activeIndex = 0;
+    let currentPercent = 50;
+    let isDragging = false;
+
+    const viewport = document.getElementById('ba-viewport');
+    const beforeLayer = document.getElementById('ba-before-layer');
+    const photoBefore = document.getElementById('photo-before');
+    const photoAfter = document.getElementById('photo-after');
+    const dividerLine = document.getElementById('ba-line');
+
+    // Синхронізація ширини фото ДО, щоб уникнути спотворення пропорцій
+    function syncLayerDimensions() {
+      const width = viewport.offsetWidth;
+      photoBefore.style.width = `${width}px`;
+    }
+
+    // Миттєве встановлення позиції шторки (0..100%)
+    function setSliderPercent(pct) {
+      currentPercent = Math.max(0, Math.min(100, pct));
+      beforeLayer.style.width = `${currentPercent}%`;
+      dividerLine.style.left = `${currentPercent}%`;
+    }
+
+    // Плавна анімація переміщення шторки (для кнопок і авто-демо)
+    function animateSliderTo(targetPct) {
+      beforeLayer.classList.add('ba-smooth-transition');
+      dividerLine.classList.add('ba-smooth-transition');
+      setSliderPercent(targetPct);
+      setTimeout(() => {
+        beforeLayer.classList.remove('ba-smooth-transition');
+        dividerLine.classList.remove('ba-smooth-transition');
+      }, 660);
+    }
+
+    function updateFromClientX(clientX) {
+      const rect = viewport.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setSliderPercent(pct);
+    }
+
+    // Події миші
+    viewport.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      viewport.classList.add('is-dragging');
+      beforeLayer.classList.remove('ba-smooth-transition');
+      dividerLine.classList.remove('ba-smooth-transition');
+      updateFromClientX(e.clientX);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      updateFromClientX(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
+      }
+    });
+
+    // Події дотику (Touch Events без затримок)
+    viewport.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      viewport.classList.add('is-dragging');
+      beforeLayer.classList.remove('ba-smooth-transition');
+      dividerLine.classList.remove('ba-smooth-transition');
+      if (e.touches[0]) updateFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      if (e.touches[0]) updateFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      isDragging = false;
+      viewport.classList.remove('is-dragging');
+    });
+
+    // Підтримка клавіатури (Стрілки вліво / вправо)
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setSliderPercent(currentPercent - 5);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setSliderPercent(currentPercent + 5);
+      }
+    });
+
+    window.addEventListener('resize', syncLayerDimensions);
+
+    // Вибір ракурсу (1 з 4) та оновлення опису робіт
+    function loadAngle(index, runDemo = false) {
+      activeIndex = index;
+      const item = angles[index];
+
+      photoBefore.src = item.beforeImg;
+      photoAfter.src = item.afterImg;
+      syncLayerDimensions();
+
+      if (runDemo) {
+        // Авто-демо при першому завантаженні: шторка плавно показує "До" і повертається на 50%
+        setSliderPercent(20);
+        setTimeout(() => animateSliderTo(72), 450);
+        setTimeout(() => animateSliderTo(50), 1250);
+      } else {
+        setSliderPercent(50);
+      }
+
+      // Анімація оновлення правої картки
+      const specCard = document.getElementById('spec-card');
+      specCard.classList.remove('animate-reveal');
+      void specCard.offsetWidth;
+      specCard.classList.add('animate-reveal');
+
+      document.getElementById('angle-counter').textContent = `0${index + 1} / 0${angles.length}`;
+      document.getElementById('spec-code').textContent = item.code;
+      document.getElementById('spec-title').textContent = item.title;
+      document.getElementById('spec-subtitle').textContent = item.subtitle;
+
+      // Рендер тегів матеріалів
+      document.getElementById('spec-tags').innerHTML = item.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300">
+          ${tag}
+        </span>
+      `).join('');
+
+      // Рендер списку робіт
+      document.getElementById('spec-tasks').innerHTML = item.tasks.map(task => `
+        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 leading-snug">
+          <svg class="w-4 h-4 text-copper-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+          <span>${task}</span>
+        </li>
+      `).join('');
+
+      // Оновлення активного стану кнопок 4 ракурсів під фото
+      document.querySelectorAll('.angle-tab-btn').forEach((btn, idx) => {
+        const isActive = idx === index;
+        btn.className = isActive
+          ? 'angle-tab-btn text-left px-3 py-2.5 rounded-xl bg-white/[0.09] border border-copper-500/80 transition-all shadow-sm'
+          : 'angle-tab-btn text-left px-3 py-2.5 rounded-xl bg-obsidian-900/90 hover:bg-white/[0.05] border border-white/[0.08] transition-all';
+        
+        const codeEl = btn.querySelector('.tab-code');
+        codeEl.className = isActive
+          ? 'tab-code font-mono text-[11px] font-semibold text-copper-400'
+          : 'tab-code font-mono text-[11px] font-medium text-zinc-500';
+      });
+    }
+
+    // Ініціалізація кнопок 4 ракурсів під фото
+    function initApp() {
+      const tabsWrap = document.getElementById('angle-tabs');
+      angles.forEach((angle, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => loadAngle(idx, false);
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="tab-code font-mono text-[11px] font-medium text-zinc-500">${angle.tabLabel}</span>
+            <span class="w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-copper-500' : 'bg-zinc-700'}"></span>
+          </div>
+          <div class="mt-0.5 font-display font-semibold text-xs text-zinc-200 truncate">
+            ${angle.tabSub}
+          </div>
+        `;
+        tabsWrap.appendChild(btn);
+      });
+
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        loadAngle((activeIndex - 1 + angles.length) % angles.length, false);
+      });
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        loadAngle((activeIndex + 1) % angles.length, false);
+      });
+
+      // Запускаємо перший ракурс із плавним авто-демо слайдера
+      loadAngle(0, true);
+    }
+
+    // Копіювання номера телефону 0673320708 в 1 клік
+    function copyPhoneNumber() {
+      const rawPhone = '0673320708';
+      const tempInput = document.createElement('input');
+      tempInput.value = rawPhone;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const label = document.getElementById('copy-label');
+      const btn = document.getElementById('copy-phone-btn');
+      label.textContent = 'Номер скопійовано ✓';
+      btn.classList.add('border-emerald-500/50', 'text-emerald-400');
+
+      setTimeout(() => {
+        label.textContent = 'Скопіювати номер';
+        btn.classList.remove('border-emerald-500/50', 'text-emerald-400');
+      }, 2200);
+    }
+
+    // Модальне вікно швидкого прорахунку
+    const modal = document.getElementById('calc-modal');
+    const areaInput = document.getElementById('calc-area');
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateDaysEstimate();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function updateDaysEstimate() {
+      const area = Math.max(20, parseInt(areaInput.value, 10) || 150);
+      const minDays = Math.max(5, Math.round(area / 15));
+      const maxDays = minDays + 3;
+      document.getElementById('calc-estimate-days').textContent = `~ ${minDays}–${maxDays} робочих днів`;
+    }
+
+    areaInput.addEventListener('input', updateDaysEstimate);
+
+    function buildCalcMessage() {
+      const area = areaInput.value || '160';
+      const ins = document.getElementById('calc-insulation').value;
+      const fin = document.getElementById('calc-finish').value;
+      const notes = document.getElementById('calc-notes').value.trim();
+
+      let msg = `Доброго дня, NovikFasad! Цікавить прорахунок фасаду:\n• Площа: ~${area} м²\n• Утеплення: ${ins}\n• Оздоблення: ${fin}`;
+      if (notes) msg += `\n• Деталі: ${notes}`;
+      return msg;
+    }
+
+    function sendCalcToTelegram() {
+      const text = encodeURIComponent(buildCalcMessage());
+      window.open(`https://t.me/+380673320708?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function sendCalcToViber() {
+      // Копіюємо текст заявки в буфер і відкриваємо чат у Viber на номер +380673320708
+      copyCalcSummary();
+      window.location.href = 'viber://chat?number=%2B380673320708';
+    }
+
+    function copyCalcSummary() {
+      const text = buildCalcMessage();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+
+      const btn = document.getElementById('copy-calc-btn');
+      btn.textContent = 'Скопійовано ✓';
+      setTimeout(() => {
+        btn.textContent = 'Скопіювати';
+      }, 2000);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
