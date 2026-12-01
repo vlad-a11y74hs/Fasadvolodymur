@@ -171,15 +171,6 @@
       transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1), left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Кастомний скролбар для табів на мобільному */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
     /* Плавна поява контенту */
     @keyframes revealUp {
       from { opacity: 0; transform: translateY(8px); }
@@ -240,7 +231,6 @@
 
   <!-- ==================== 2. СТРИМАНИЙ HERO-БЛОК ==================== -->
   <section class="relative pt-10 pb-8 sm:pt-14 sm:pb-12">
-    <!-- Тонке атмосферне підсвічування зверху -->
     <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[260px] bg-copper-500/10 blur-[130px] rounded-full"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -266,7 +256,7 @@
           </p>
         </div>
 
-        <!-- Права колонка: 3 картки переваг (Досвід + Матеріали + Під ключ) -->
+        <!-- Права колонка: 3 картки переваг -->
         <div class="lg:col-span-5 grid grid-cols-3 gap-2.5 sm:gap-3">
           <div class="bento-card rounded-2xl p-3.5 sm:p-4">
             <div class="font-display font-extrabold text-lg sm:text-2xl text-white">20<span class="text-copper-500">+</span> <span class="text-xs sm:text-sm font-semibold text-zinc-300">років</span></div>
@@ -286,144 +276,95 @@
     </div>
   </section>
 
-  <!-- ==================== 3 & 4. ІНТЕРАКТИВНИЙ СЛАЙДЕР ДО/ПІСЛЯ (5 РАКУРСІВ) + ОПИС РОБІТ ==================== -->
-  <main id="cases" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+  <!-- ==================== 3. ІНТЕРАКТИВНИЙ СЛАЙДЕР ДО/ПІСЛЯ (5 РАКУРСІВ БЕЗ ЗАЙВОГО ТЕКСТУ) ==================== -->
+  <main id="cases" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
     
-    <!-- Головна Bento-сітка перегляду: Слайдер з вибором 5 ракурсів знизу (8 колонок) + Опис об'єкта (4 колонки) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-      
-      <!-- ЛІВИЙ БЛОК: Кінематографічний Before / After Slider + Перемикач 5 ракурсів під фото -->
-      <div class="lg:col-span-8 bento-card rounded-3xl overflow-hidden flex flex-col justify-between">
-        <div id="ba-viewport" tabindex="0" aria-label="Інтерактивне порівняння фото До та Після" class="ba-viewport aspect-[4/3] sm:aspect-[16/10] w-full focus:outline-none">
-          
-          <!-- Зображення ПІСЛЯ (нижній шар) -->
-          <img id="photo-after" src="11.jpg" alt="Фасад після оздоблення" class="ba-layer-after" />
+    <div class="bento-card rounded-3xl overflow-hidden">
+      <!-- Вікно порівняння До / Після -->
+      <div id="ba-viewport" tabindex="0" aria-label="Інтерактивне порівняння фото До та Після" class="ba-viewport aspect-[4/3] sm:aspect-[16/10] w-full focus:outline-none">
+        
+        <!-- Зображення ПІСЛЯ (нижній шар) -->
+        <img id="photo-after" src="11.jpg" alt="Фасад після оздоблення" class="ba-layer-after" />
 
-          <!-- Скляна плашка ПІСЛЯ -->
-          <div class="absolute top-4 right-4 z-10 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-950/65 backdrop-blur-md border border-white/15">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span class="font-mono text-[11px] font-semibold tracking-wider text-white uppercase">Після</span>
-          </div>
+        <!-- Скляна плашка ПІСЛЯ -->
+        <div class="absolute top-4 right-4 z-10 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-950/65 backdrop-blur-md border border-white/15">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="font-mono text-[11px] font-semibold tracking-wider text-white uppercase">Після</span>
+        </div>
 
-          <!-- Обгортка зображення ДО (верхній шар, змінюється по ширині) -->
-          <div id="ba-before-layer" class="ba-layer-before">
-            <img id="photo-before" src="1.jpg" alt="Фасад до початку робіт" />
-          </div>
+        <!-- Обгортка зображення ДО (верхній шар) -->
+        <div id="ba-before-layer" class="ba-layer-before">
+          <img id="photo-before" src="1.jpg" alt="Фасад до початку робіт" />
+        </div>
 
-          <!-- Скляна плашка ДО -->
-          <div class="absolute top-4 left-4 z-20 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-950/65 backdrop-blur-md border border-white/15">
-            <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
-            <span class="font-mono text-[11px] font-semibold tracking-wider text-zinc-200 uppercase">До</span>
-          </div>
+        <!-- Скляна плашка ДО -->
+        <div class="absolute top-4 left-4 z-20 pointer-events-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-950/65 backdrop-blur-md border border-white/15">
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+          <span class="font-mono text-[11px] font-semibold tracking-wider text-zinc-200 uppercase">До</span>
+        </div>
 
-          <!-- Лінія розділення та тактильна кругла ручка -->
-          <div id="ba-line" class="ba-line">
-            <div class="ba-knob" title="Потягніть вліво або вправо">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L5.25 12l3-3m7.5 6l3-3-3-3" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Нижня плаваюча панель швидкого позиціонування шторки -->
-          <div class="absolute bottom-3.5 inset-x-3.5 z-20 flex items-center justify-between pointer-events-none">
-            <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-950/70 backdrop-blur-md border border-white/10 text-[11px] text-zinc-300">
-              <svg class="w-3.5 h-3.5 text-copper-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
-              </svg>
-              Потягніть шторку вліво або вправо
-            </span>
-
-            <div class="pointer-events-auto ml-auto flex items-center gap-1 p-1 rounded-xl bg-obsidian-950/75 backdrop-blur-md border border-white/10">
-              <button type="button" onclick="animateSliderTo(12)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
-                Після
-              </button>
-              <button type="button" onclick="animateSliderTo(50)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
-                50/50
-              </button>
-              <button type="button" onclick="animateSliderTo(88)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
-                До
-              </button>
-            </div>
+        <!-- Лінія розділення та кругла ручка -->
+        <div id="ba-line" class="ba-line">
+          <div class="ba-knob" title="Потягніть вліво або вправо">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L5.25 12l3-3m7.5 6l3-3-3-3" />
+            </svg>
           </div>
         </div>
 
-        <!-- ПАНЕЛЬ ВИБОРУ 5 РАКУРСІВ ПІД САМИМ ФОТО -->
-        <div class="p-3.5 sm:p-4 bg-obsidian-950/70 border-t border-white/[0.07]">
-          <div class="flex items-center justify-between mb-2.5 px-1">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Оберіть ракурс об'єкта (5 фото)</span>
-            <span id="angle-counter" class="font-mono text-[11px] text-copper-400 font-semibold">01 / 05</span>
-          </div>
-          <div id="angle-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <!-- Кнопки 5 ракурсів генеруються через JS -->
+        <!-- Нижня панель швидкого перемикання положення шторки -->
+        <div class="absolute bottom-3.5 inset-x-3.5 z-20 flex items-center justify-between pointer-events-none">
+          <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-950/70 backdrop-blur-md border border-white/10 text-[11px] text-zinc-300">
+            <svg class="w-3.5 h-3.5 text-copper-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+            </svg>
+            Потягніть шторку вліво або вправо
+          </span>
+
+          <div class="pointer-events-auto ml-auto flex items-center gap-1 p-1 rounded-xl bg-obsidian-950/75 backdrop-blur-md border border-white/10">
+            <button type="button" onclick="animateSliderTo(12)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
+              Після
+            </button>
+            <button type="button" onclick="animateSliderTo(50)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
+              50/50
+            </button>
+            <button type="button" onclick="animateSliderTo(88)" class="px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-300 hover:text-white hover:bg-white/10 transition">
+              До
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- ПРАВИЙ БЛОК: Bento-картка специфікації виконаних робіт -->
-      <div id="spec-card" class="lg:col-span-4 bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-        <div>
-          <!-- Верхній рядок: Код об'єкта та ракурс -->
-          <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.07]">
-            <span id="spec-code" class="font-mono text-xs font-semibold text-copper-400 tracking-wider uppercase">
-              ОБ'ЄКТ 01 • РАКУРС 01
-            </span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300">
-              До / Після
-            </span>
-          </div>
+      <!-- ПАНЕЛЬ ВИБОРУ 5 РАКУРСІВ ПІД ФОТО (БЕЗ ОПИСІВ) -->
+      <div class="p-4 sm:p-5 bg-obsidian-950/80 border-t border-white/[0.07]">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <span id="angle-counter" class="font-mono text-xs text-copper-400 font-semibold tracking-wider">
+            РАКУРС 01 / 05
+          </span>
 
-          <!-- Назва об'єкта -->
-          <h2 id="spec-title" class="mt-4 font-display font-bold text-xl sm:text-2xl text-white leading-snug">
-            Зроблено фасад, баранець та цоколь
-          </h2>
-          
-          <p id="spec-subtitle" class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Повний комплекс фасадних робіт по приватному будинку із захистом цокольної частини.
-          </p>
-
-          <!-- Чіпси / Теги матеріалів -->
-          <div class="mt-4">
-            <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Матеріали та система</span>
-            <div id="spec-tags" class="flex flex-wrap gap-1.5">
-              <!-- Теги рендеряться через JS -->
-            </div>
-          </div>
-
-          <!-- Структурований список виконаних робіт -->
-          <div class="mt-5">
-            <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-2.5">Виконані роботи на об'єкті</span>
-            <ul id="spec-tasks" class="space-y-2.5">
-              <!-- Список робіт рендериться через JS -->
-            </ul>
-          </div>
-        </div>
-
-        <!-- Нижня панель навігації по ракурсах -->
-        <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
-            <button id="btn-prev" type="button" aria-label="Попередній ракурс" class="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition">
+            <button id="btn-prev" type="button" aria-label="Попередній ракурс" class="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
               </svg>
             </button>
-            <button id="btn-next" type="button" aria-label="Наступний ракурс" class="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition">
+            <button id="btn-next" type="button" aria-label="Наступний ракурс" class="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
               </svg>
             </button>
           </div>
+        </div>
 
-          <button type="button" onclick="openModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-white text-obsidian-950 hover:bg-zinc-200 font-display font-bold text-xs sm:text-sm transition active:scale-[0.98]">
-            Прорахувати фасад
-          </button>
+        <div id="angle-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <!-- 5 чистих кнопок «Ракурс 01» — «Ракурс 05» генеруються через JS -->
         </div>
       </div>
-
     </div>
+
   </main>
 
-  <!-- ==================== 5. BENTO-СЕКЦІЯ: ЕТАПИ ТА СТАНДАРТИ РОБОТИ ==================== -->
+  <!-- ==================== 4. BENTO-СЕКЦІЯ: ЕТАПИ ТА СТАНДАРТИ РОБОТИ ==================== -->
   <section id="standards" class="border-t border-white/[0.07] bg-obsidian-900/50 py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -447,7 +388,6 @@
           <div>
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-xl bg-copper-500/10 border border-copper-500/25 flex items-center justify-center text-copper-400">
-                <!-- Тонка векторна іконка (Шари утеплення) -->
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
                 </svg>
@@ -469,7 +409,6 @@
           <div>
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-xl bg-copper-500/10 border border-copper-500/25 flex items-center justify-center text-copper-400">
-                <!-- Тонка векторна іконка (Армування / Сітка) -->
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
                 </svg>
@@ -491,7 +430,6 @@
           <div>
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-xl bg-copper-500/10 border border-copper-500/25 flex items-center justify-center text-copper-400">
-                <!-- Тонка векторна іконка (Фактура Баранець/Короїд) -->
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
                 </svg>
@@ -513,7 +451,6 @@
           <div>
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-xl bg-copper-500/10 border border-copper-500/25 flex items-center justify-center text-copper-400">
-                <!-- Тонка векторна іконка (Цоколь та архітектура) -->
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
                 </svg>
@@ -534,17 +471,16 @@
     </div>
   </section>
 
-  <!-- ==================== 6. СУЧАСНИЙ ФУТЕР / БЛОК ПРЯМОГО ЗВ'ЯЗКУ ==================== -->
+  <!-- ==================== 5. СУЧАСНИЙ ФУТЕР / БЛОК ПРЯМОГО ЗВ'ЯЗКУ ==================== -->
   <footer id="contacts" class="border-t border-white/[0.08] bg-obsidian-950 py-16 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="bento-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
-        <!-- Декоративний акцентний блік -->
         <div class="pointer-events-none absolute -right-24 -bottom-24 w-96 h-96 bg-copper-500/15 blur-[120px] rounded-full"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative">
           
-          <!-- Ліва колонка: Заголовок і телефон з копіюванням -->
+          <!-- Ліва колонка -->
           <div class="lg:col-span-7">
             <span class="font-mono text-xs uppercase tracking-widest text-copper-400">NovikFasad • Прямий контакт</span>
             <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
@@ -554,7 +490,7 @@
               Виїжджаємо на замір, допомагаємо підібрати систему утеплення та фактуру під бюджет. Працюємо своїми риштуваннями.
             </p>
 
-            <!-- Блок номера телефону з миттєвим копіюванням в 1 клік -->
+            <!-- Номер телефону з копіюванням -->
             <div class="mt-6 flex flex-wrap items-center gap-3">
               <a href="tel:+380673320708" class="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white text-obsidian-950 hover:bg-zinc-200 font-display font-bold text-base sm:text-lg transition">
                 <svg class="w-5 h-5 text-copper-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -572,7 +508,7 @@
             </div>
           </div>
 
-          <!-- Права колонка: Месенджери (Telegram та Viber на 0673320708) та швидкий прорахунок -->
+          <!-- Права колонка: Месенджери -->
           <div class="lg:col-span-5 flex flex-col gap-3">
             <button type="button" onclick="openModal()" class="w-full py-4 px-6 rounded-2xl bg-copper-500 hover:bg-copper-400 text-white font-display font-bold text-sm sm:text-base flex items-center justify-between transition shadow-lg shadow-copper-500/20">
               <span>Онлайн-прорахунок вартості робіт</span>
@@ -611,7 +547,7 @@
     </div>
   </footer>
 
-  <!-- ==================== МОДАЛЬНЕ ВІКНО ШВИДКОГО ПРОРАХУНКУ (БЕЗ БЕКЕНДУ) ==================== -->
+  <!-- ==================== МОДАЛЬНЕ ВІКНО ШВИДКОГО ПРОРАХУНКУ ==================== -->
   <div id="calc-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
     <div class="bento-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative animate-reveal">
       <button type="button" onclick="closeModal()" aria-label="Закрити вікно" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition">
@@ -681,7 +617,7 @@
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     /**
-     * РЕЗЕРВНА ЗАГЛУШКА, якщо фото ще конвертується з HEIC у JPG
+     * РЕЗЕРВНА ЗАГЛУШКА, якщо фото ще не переведено у .jpg
      */
     function createFallbackImage(label) {
       const canvas = document.createElement('canvas');
@@ -704,100 +640,19 @@
     }
 
     /**
-     * БАЗА ДАНИХ 5 РАКУРСІВ ОБ'ЄКТА (ДО / ПІСЛЯ)
-     * Логіка файлів у репозиторії GitHub:
-     * 1.jpg (До) -> 11.jpg (Після)
-     * 2.jpg (До) -> 22.jpg (Після)
-     * 3.jpg (До) -> 33.jpg (Після)
-     * 4.jpg (До) -> 44.jpg (Після)
-     * 5.jpg (До) -> 55.jpg (Після)
+     * 5 РАКУРСІВ (БЕЗ ОПИСІВ)
+     * 1.jpg -> 11.jpg
+     * 2.jpg -> 22.jpg
+     * 3.jpg -> 33.jpg
+     * 4.jpg -> 44.jpg
+     * 5.jpg -> 55.jpg
      */
     const angles = [
-      {
-        code: "ОБ'ЄКТ 01 • РАКУРС 01",
-        tabLabel: "Ракурс 01",
-        tabSub: "Головний фасад",
-        title: "Зроблено фасад, баранець та цоколь",
-        subtitle: "Комплексне утеплення стін, виведення ідеальної площини та декоративне оздоблення під ключ.",
-        tags: ["Ceresit CT 85", "Утеплення фасаду", "Баранець 1.5 мм", "Цоколь"],
-        beforeImg: '1.jpg',
-        afterImg: '11.jpg',
-        tasks: [
-          "Утеплення фасаду пінопластом із перев'язкою швів та дюбелінням",
-          "Армування лугостійкою сіткою 160 г/м² та перетяжка клейовим складом",
-          "Декоративна штукатурка «Баранець» із контрастним виділенням зони",
-          "Утеплення цоколя ЕППС та оздоблення мозаїчною штукатуркою",
-          "Монтаж віконних відливів та підшивка звисів даху софітом"
-        ]
-      },
-      {
-        code: "ОБ'ЄКТ 01 • РАКУРС 02",
-        tabLabel: "Ракурс 02",
-        tabSub: "Бічна сторона",
-        title: "Армування стін та геометрія кутів",
-        subtitle: "Рівна площина бічної стіни без стиків на фактурі, встановлені перфоровані кутники та відливи.",
-        tags: ["Ceresit / Baumit", "Сітка 160 г/м²", "Баранець", "Відливи"],
-        beforeImg: '2.jpg',
-        afterImg: '22.jpg',
-        tasks: [
-          "Вирівнювання геометрії стін при поклейці утеплювача під гребінку",
-          "Посилення кутів будівлі та віконних укосів перфорованим профілем",
-          "Кварцова ґрунтовка та нанесення фактури «Баранець» 1.5 мм",
-          "Герметизація примикань біля віконних рам та даху",
-          "Захист нижньої кромки фасаду профілем-крапельником"
-        ]
-      },
-      {
-        code: "ОБ'ЄКТ 01 • РАКУРС 03",
-        tabLabel: "Ракурс 03",
-        tabSub: "Вхідна група та цоколь",
-        title: "Оздоблення цоколя та вхідної групи",
-        subtitle: "Захист цокольної частини від вологи та промерзання з монтажем металевого відливу по периметру.",
-        tags: ["ЕППС цоколь", "Мозаїчна крихта", "Відлив цоколя", "Декор"],
-        beforeImg: '3.jpg',
-        afterImg: '33.jpg',
-        tasks: [
-          "Утеплення цоколя екструдованим пінополістиролом (ЕППС)",
-          "Армування цокольної частини фасадною сіткою",
-          "Нанесення зносостійкої мозаїчної штукатурки на цоколь",
-          "Встановлення металевого відливу між фасадом та цоколем",
-          "Оздоблення укосів та вхідної зони в єдиному стилі"
-        ]
-      },
-      {
-        code: "ОБ'ЄКТ 01 • РАКУРС 04",
-        tabLabel: "Ракурс 04",
-        tabSub: "Кутовий ракурс",
-        title: "Деталізація кутів, укосів та примикань",
-        subtitle: "Точна геометрія зовнішніх кутів та віконних прорізів із захистом від утворення містків холоду.",
-        tags: ["Перфокутник", "Профіль примикання", "Баранець", "Укоси"],
-        beforeImg: '4.jpg',
-        afterImg: '44.jpg',
-        tasks: [
-          "Г-подібна підрізка плит утеплювача навколо віконних та дверних отворів",
-          "Встановлення віконного профілю примикання з армуючою сіткою",
-          "Діагональне армування кутів прорізів для запобігання тріщинам",
-          "Рівномірне затирання декоративної штукатурки по всій висоті стіни",
-          "Монтаж металевих відливів у колір покрівлі та цоколя"
-        ]
-      },
-      {
-        code: "ОБ'ЄКТ 01 • РАКУРС 05",
-        tabLabel: "Ракурс 05",
-        tabSub: "Загальний вигляд",
-        title: "Завершений вигляд об'єкта під ключ",
-        subtitle: "Повністю готовий теплий фасад із підшивкою даху, водостічною системою та чистими примиканнями.",
-        tags: ["Під ключ", "Баранець", "Цоколь", "Підшивка софітом"],
-        beforeImg: '5.jpg',
-        afterImg: '55.jpg',
-        tasks: [
-          "Повний цикл утеплення та декоративного оздоблення стін",
-          "Поєднання світлої бази та темних графітових акцентів",
-          "Утеплений та захищений мозаїкою цоколь по всьому периметру",
-          "Монтаж водостічних труб та підшивка звисів даху",
-          "Прибирання риштувань та здавання чистого об'єкта замовнику"
-        ]
-      }
+      { label: 'Ракурс 01', beforeImg: '1.jpg', afterImg: '11.jpg' },
+      { label: 'Ракурс 02', beforeImg: '2.jpg', afterImg: '22.jpg' },
+      { label: 'Ракурс 03', beforeImg: '3.jpg', afterImg: '33.jpg' },
+      { label: 'Ракурс 04', beforeImg: '4.jpg', afterImg: '44.jpg' },
+      { label: 'Ракурс 05', beforeImg: '5.jpg', afterImg: '55.jpg' }
     ];
 
     let activeIndex = 0;
@@ -810,13 +665,11 @@
     const photoAfter = document.getElementById('photo-after');
     const dividerLine = document.getElementById('ba-line');
 
-    // Синхронізація ширини фото ДО, щоб уникнути спотворення пропорцій
     function syncLayerDimensions() {
       const width = viewport.offsetWidth;
       photoBefore.style.width = `${width}px`;
     }
 
-    // Резервний обробник, якщо файл ще не завантажено у форматі .jpg
     photoBefore.onerror = function() {
       const expected = angles[activeIndex]?.beforeImg || '1.jpg';
       if (!this.dataset.fallback) {
@@ -833,14 +686,12 @@
       }
     };
 
-    // Миттєве встановлення позиції шторки (0..100%)
     function setSliderPercent(pct) {
       currentPercent = Math.max(0, Math.min(100, pct));
       beforeLayer.style.width = `${currentPercent}%`;
       dividerLine.style.left = `${currentPercent}%`;
     }
 
-    // Плавна анімація переміщення шторки (для кнопок і авто-демо)
     function animateSliderTo(targetPct) {
       beforeLayer.classList.add('ba-smooth-transition');
       dividerLine.classList.add('ba-smooth-transition');
@@ -857,7 +708,6 @@
       setSliderPercent(pct);
     }
 
-    // Події миші
     viewport.addEventListener('mousedown', (e) => {
       isDragging = true;
       viewport.classList.add('is-dragging');
@@ -878,7 +728,6 @@
       }
     });
 
-    // Події дотику (Touch Events без затримок)
     viewport.addEventListener('touchstart', (e) => {
       isDragging = true;
       viewport.classList.add('is-dragging');
@@ -897,7 +746,6 @@
       viewport.classList.remove('is-dragging');
     });
 
-    // Підтримка клавіатури (Стрілки вліво / вправо)
     viewport.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
@@ -907,7 +755,9 @@
         setSliderPercent(currentPercent + 5);
       }
     });
-    // Вибір ракурсу (1 з 5) та оновлення опису робіт
+
+    window.addEventListener('resize', syncLayerDimensions);
+
     function loadAngle(index, runDemo = false) {
       activeIndex = index;
       const item = angles[index];
@@ -920,7 +770,6 @@
       syncLayerDimensions();
 
       if (runDemo) {
-        // Авто-демо при першому завантаженні: шторка плавно показує "До" і повертається на 50%
         setSliderPercent(20);
         setTimeout(() => animateSliderTo(72), 450);
         setTimeout(() => animateSliderTo(50), 1250);
@@ -928,49 +777,21 @@
         setSliderPercent(50);
       }
 
-      // Анімація оновлення правої картки
-      const specCard = document.getElementById('spec-card');
-      specCard.classList.remove('animate-reveal');
-      void specCard.offsetWidth;
-      specCard.classList.add('animate-reveal');
+      document.getElementById('angle-counter').textContent = `РАКУРС 0${index + 1} / 0${angles.length}`;
 
-      document.getElementById('angle-counter').textContent = `0${index + 1} / 0${angles.length}`;
-      document.getElementById('spec-code').textContent = item.code;
-      document.getElementById('spec-title').textContent = item.title;
-      document.getElementById('spec-subtitle').textContent = item.subtitle;
-
-      // Рендер тегів матеріалів
-      document.getElementById('spec-tags').innerHTML = item.tags.map(tag => `
-        <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300">
-          ${tag}
-        </span>
-      `).join('');
-
-      // Рендер списку робіт
-      document.getElementById('spec-tasks').innerHTML = item.tasks.map(task => `
-        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 leading-snug">
-          <svg class="w-4 h-4 text-copper-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-          </svg>
-          <span>${task}</span>
-        </li>
-      `).join('');
-
-      // Оновлення активного стану кнопок 5 ракурсів під фото
       document.querySelectorAll('.angle-tab-btn').forEach((btn, idx) => {
         const isActive = idx === index;
         btn.className = isActive
-          ? 'angle-tab-btn text-left px-3 py-2.5 rounded-xl bg-white/[0.09] border border-copper-500/80 transition-all shadow-sm'
-          : 'angle-tab-btn text-left px-3 py-2.5 rounded-xl bg-obsidian-900/90 hover:bg-white/[0.05] border border-white/[0.08] transition-all';
-        
-        const codeEl = btn.querySelector('.tab-code');
-        codeEl.className = isActive
-          ? 'tab-code font-mono text-[11px] font-semibold text-copper-400'
-          : 'tab-code font-mono text-[11px] font-medium text-zinc-500';
+          ? 'angle-tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-copper-500/15 border border-copper-500 text-white font-display font-semibold text-xs sm:text-sm transition-all shadow-sm'
+          : 'angle-tab-btn flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-obsidian-900/90 hover:bg-white/[0.06] border border-white/[0.08] text-zinc-400 hover:text-zinc-200 font-display font-medium text-xs sm:text-sm transition-all';
+
+        const dot = btn.querySelector('.tab-dot');
+        dot.className = isActive
+          ? 'tab-dot w-1.5 h-1.5 rounded-full bg-copper-400'
+          : 'tab-dot w-1.5 h-1.5 rounded-full bg-zinc-700';
       });
     }
 
-    // Ініціалізація кнопок 5 ракурсів під фото
     function initApp() {
       const tabsWrap = document.getElementById('angle-tabs');
       angles.forEach((angle, idx) => {
@@ -978,13 +799,8 @@
         btn.type = 'button';
         btn.onclick = () => loadAngle(idx, false);
         btn.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="tab-code font-mono text-[11px] font-medium text-zinc-500">${angle.tabLabel}</span>
-            <span class="w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-copper-500' : 'bg-zinc-700'}"></span>
-          </div>
-          <div class="mt-0.5 font-display font-semibold text-xs text-zinc-200 truncate">
-            ${angle.tabSub}
-          </div>
+          <span class="tab-dot w-1.5 h-1.5 rounded-full bg-zinc-700"></span>
+          <span>${angle.label}</span>
         `;
         tabsWrap.appendChild(btn);
       });
@@ -997,11 +813,9 @@
         loadAngle((activeIndex + 1) % angles.length, false);
       });
 
-      // Запускаємо перший ракурс із плавним авто-демо слайдера
       loadAngle(0, true);
     }
 
-    // Копіювання номера телефону 0673320708 в 1 клік
     function copyPhoneNumber() {
       const rawPhone = '0673320708';
       const tempInput = document.createElement('input');
@@ -1022,7 +836,6 @@
       }, 2200);
     }
 
-    // Модальне вікно швидкого прорахунку
     const modal = document.getElementById('calc-modal');
     const areaInput = document.getElementById('calc-area');
 
@@ -1067,7 +880,6 @@
     }
 
     function sendCalcToViber() {
-      // Копіюємо текст заявки в буфер і відкриваємо чат у Viber на номер +380673320708
       copyCalcSummary();
       window.location.href = 'viber://chat?number=%2B380673320708';
     }
